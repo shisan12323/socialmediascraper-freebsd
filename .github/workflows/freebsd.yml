@@ -1,0 +1,28 @@
+name: Real FreeBSD Ports installation and package test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  freebsd15-amd64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: vmactions/freebsd-vm@811efaaac0668df8bfb8308c3ec997b5ab50037b
+        with:
+          release: '15.1'
+          arch: amd64
+          mem: '3072'
+          cpu: '2'
+          copyback: false
+          disable-cache: true
+          debug-on-error: false
+          prepare: |
+            pkg bootstrap -y
+            pkg update -f
+            pkg install -y git node22 npm-node22 portlint
+          run: |
+            sh ci/freebsd.sh

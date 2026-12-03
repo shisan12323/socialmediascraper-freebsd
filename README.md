@@ -1,2 +1,13 @@
-# socialmediascraper-freebsd
-Actual FreeBSD Ports install/package test harness for the fixed MIT Node MCP client; official port review separate
+# SocialMediaScraper FreeBSD Ports validation
+
+An AI-assisted, provider-maintained build/test harness for the unchanged MIT Node stdio MCP client. [Website](https://socialmediascraper.org/) · [API docs](https://socialmediascraper.org/docs/) · [20 scenario guides](https://github.com/aistudio12/socialmediascraper-mcp/blob/724ae6103d7f12b5212e3e60ad5399f2b64fd36e/docs/skills/index.md).
+
+No official port or package publication is claimed. Source preparation, actual FreeBSD validation, submitted experimental GitHub PR and an accepted Ports Collection package are separate states. This repository is not a new SDK or API provider.
+
+The proposed port retains the development archive 0.1.1 (unchanged serverInfo 0.1.0), original 13 files, three fixed upstream resource hashes and eight integrity-locked production npm dependencies. Every dependency tarball is an explicit distfile. Only fetch may use the network; build uses a task-local npm cache with offline flags and no lifecycle scripts. It requires Node22/npm supplied by the real Ports framework, not the runner's Linux host Node. npm config/cache is isolated without repurposing HOME or shell profiles. Dependency license texts are retained; the distributed software has MIT, Apache-2.0 and BSD-3-Clause components.
+
+The four tools are search_operations, inspect_operation, preview_request and execute_request. Local discovery/schema/previews need no provider key; actual data execution requires a separate account/key/payment and explicit opt-in and defaults off. A process budget is not an account billing cap. The 197-operation catalog is dated; current provider fields/headers/prices can differ. A synthetic preview uses operation_id tiktok_profile, parameters {"handle":"synthetic_freebsd_example"}, and idempotency_key freebsd-synthetic-preview. This is not real profile data or a real provider response.
+
+Planned standard public Ubuntu CI boots an isolated FreeBSD15.1 amd64 VM, uses its native ports make and pkg tools, generates distinfo with make makesum (never by hand), runs portlint/stage-qa/package/source and installed stdio tests, deinstalls, and packages as an unprivileged local test user. No provider/model/paid calls or new online user accounts are permitted. Only actual results will be marked verified. GUI clients and hosted OAuth are outside this test.
+
+The official ports repository describes GitHub PRs as experimental and possibly delayed. No duplicate Bugzilla/Phabricator submission or promotional issue is created. The GSoC LLM rule and freebsd-src-only contribution guidance are not represented as a global Ports Collection approval or ban; no human-review certification is asserted here.
