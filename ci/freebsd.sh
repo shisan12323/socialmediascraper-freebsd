@@ -50,7 +50,7 @@ sed '\|^/you/have/to/check/what/makeplist/gives/you$|d' "$portdir/pkg-plist.gene
 node - "$portdir/pkg-plist" <<'JS'
 const fs=require('node:fs');
 const lines=fs.readFileSync(process.argv[2],'utf8').trim().split('\n');
-for(const l of lines){if(l.startsWith('@comment '))continue;if(l==='bin/socialmediascraper-mcp'||l.startsWith('libexec/socialmediascraper-mcp/'))continue;throw Error('Unexpected staged payload path: '+l);}
+for(const l of lines){if(l.startsWith('@comment '))continue;if(l==='bin/socialmediascraper-mcp'||l.startsWith('libexec/socialmediascraper-mcp/')||l.startsWith('@dir libexec/socialmediascraper-mcp/'))continue;throw Error('Unexpected staged payload path: '+l);}
 if(!lines.includes('libexec/socialmediascraper-mcp/package-lock.json')||!lines.includes('libexec/socialmediascraper-mcp/src/cli.js'))throw Error('Incomplete inventory');
 console.log('FREEBSD_REVIEWED_NATIVE_PLIST paths='+lines.length);
 JS

@@ -41,9 +41,10 @@ EXTRACT_SUFX=	.tgz
 NO_ARCH=	yes
 WRKSRC=		${WRKDIR}/package
 
-SUB_FILES=	socialmediascraper-mcp
+SUB_FILES=	socialmediascraper-mcp socialmediascraper-mcp-source-test
 SUB_LIST=	NODE=${LOCALBASE}/bin/node \
-		APPDIR=${PREFIX}/libexec/${PORTNAME}
+		APPDIR=${PREFIX}/libexec/${PORTNAME} \
+		SOURCE_DIR=${WRKSRC}
 
 # Every dependency tarball is an explicit distfile. No registry access is
 # required during build; npm verifies the upstream integrity-locked shrinkwrap.
@@ -90,7 +91,9 @@ do-install:
 
 # These are protocol assertions using synthetic input and default-off execution.
 do-test:
+	${INSTALL_SCRIPT} ${WRKDIR}/socialmediascraper-mcp-source-test \
+		${WRKDIR}/mcp-source-test-executable
 	${LOCALBASE}/bin/node ${DISTDIR}/${DIST_SUBDIR}/smoke.cjs \
-		${LOCALBASE}/bin/node ${WRKSRC}/src/cli.js
+		${WRKDIR}/mcp-source-test-executable
 
 .include <bsd.port.mk>
