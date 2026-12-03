@@ -1,22 +1,40 @@
-# SocialMediaScraper FreeBSD Ports validation
+# SocialMediaScraper MCP — vfox plugin
 
-An AI-assisted, provider-maintained build/test harness for the unchanged MIT Node stdio MCP client. [Website](https://socialmediascraper.org/) · [API docs](https://socialmediascraper.org/docs/) · [20 scenario guides](https://github.com/aistudio12/socialmediascraper-mcp/blob/724ae6103d7f12b5212e3e60ad5399f2b64fd36e/docs/skills/index.md).
+Original MIT installation glue for the existing [SocialMediaScraper](https://socialmediascraper.org/) Node stdio MCP client. It does not turn the product into a new SDK or provide a hosted MCP endpoint. AI-assisted preparation and review are disclosed. Actual installation validation is **pending**; this source repository is not an official registry entry.
 
-No official port or package publication is claimed. Source preparation, actual FreeBSD validation, submitted experimental GitHub PR and an accepted Ports Collection package are separate states. This repository is not a new SDK or API provider.
+## What this installs
 
-The proposed port retains the development archive 0.1.1 (unchanged serverInfo 0.1.0), original 13 files, a byte-identical package-lock.json compatibility copy for npm12 (original shrinkwrap retained), three fixed upstream resource hashes and eight integrity-locked production npm dependencies. Every dependency tarball is an explicit distfile. Only fetch may use the network; build uses a task-local npm cache with offline flags and no lifecycle scripts. It requires Node22/npm supplied by the real Ports framework, not the runner's Linux host Node. npm config/cache is isolated without repurposing HOME or shell profiles. Dependency license texts are retained; the distributed software has MIT, Apache-2.0 and BSD-3-Clause components.
+A fixed development archive **0.1.1**, preserving protocol `serverInfo.version` **0.1.0**, the dated **197-operation** catalog and all 13 original files. Four actual MCP tools: `search_operations`, `inspect_operation`, `preview_request`, `execute_request`. Local discovery/schema inspection/synthetic previews need no provider key and do not send data requests.
 
-The four tools are search_operations, inspect_operation, preview_request and execute_request. Local discovery/schema/previews need no provider key; actual data execution requires a separate account/key/payment and explicit opt-in and defaults off. A process budget is not an account billing cap. The 197-operation catalog is dated; current provider fields/headers/prices can differ. A synthetic preview uses operation_id tiktok_profile, parameters {"handle":"synthetic_freebsd_example"}, and idempotency_key freebsd-synthetic-preview. This is not real profile data or a real provider response.
+Prerequisites: **Linux, vfox >=1.1.0, existing Node >=20 and npm**. Windows/macOS are deliberately rejected by this plugin version. No Node installation is performed by these hooks. The original lock is SHA-verified, retained and copied byte-identically as package-lock.json for npm12; production dependencies are installed with lifecycle scripts disabled, then lock equality is checked. Installation downloads public source/dependencies, so it is not an offline installation or network sandbox.
 
-Planned standard public Ubuntu CI boots an isolated FreeBSD15.1 amd64 VM, uses its native ports make and pkg tools, generates distinfo with make makesum (never by hand), runs portlint/stage-qa/package/source and installed stdio tests, deinstalls, and packages as an unprivileged local test user. No provider/model/paid calls or new online user accounts are permitted. Only actual results will be marked verified. GUI clients and hosted OAuth are outside this test.
+## Install and run
 
-The official ports repository describes GitHub PRs as experimental and possibly delayed. No duplicate Bugzilla/Phabricator submission or promotional issue is created. The GSoC LLM rule and freebsd-src-only contribution guidance are not represented as a global Ports Collection approval or ban; no human-review certification is asserted here.
+A public release archive/manifest will be linked here only after actual disposable Ubuntu installation, original-source/license checks, MCP tests and uninstall pass. Until registry acceptance, do **not** assume `vfox add socialmediascraper-mcp` is available.
+
+The native flow is `vfox add --source <published-plugin-zip-url>`, `vfox install socialmediascraper-mcp@0.1.1`, then `vfox exec socialmediascraper-mcp@0.1.1 -- socialmediascraper-mcp`. The command is an MCP stdin/stdout server; configure a compatible client rather than expecting an interactive help screen. Optional project selection is `vfox use --project socialmediascraper-mcp@0.1.1`; it writes that project's vfox version configuration.
+
+`vfox exec socialmediascraper-mcp@0.1.1 -- socialmediascraper-mcp-check` runs the original 18 protocol assertions with synthetic input and paid execution forced off. Its historical success marker contains `HOMEBREW`; this plugin does not use Homebrew. These same cases across npm versions are not additional distinct tests.
+
+For useful developer inputs, search a topic, inspect one returned operation and preview with its required parameters. See [the 20 scenario guides](https://github.com/aistudio12/socialmediascraper-mcp/blob/724ae6103d7f12b5212e3e60ad5399f2b64fd36e/docs/skills/index.md). No real-user payload or fabricated paid response is bundled.
+
+## Costs, errors and limits
+
+The MIT adapter is free software. [Real social-data execution](https://socialmediascraper.org/docs/) is a **separate paid service**, disabled by default, requiring the operator's own provider account/key, prepaid access, explicit opt-in, applicable price confirmation and positive process budget. A process budget is not an account-level billing cap. No account/key/credits are included. Verify current provider schemas/prices before any opt-in; this catalog is a dated snapshot.
+
+Unsupported OS or archive versions, missing Node/npm, resource hash mismatch, npm failure and changed locks cause explicit failure. No lifecycle scripts or global npm/system shell-profile edits are made by this plugin. Native vfox performs the installation and selection in its own directories; hook tests alone do not prove installation. No GUI client/hosted OAuth/provider/model/paid calls are claimed tested.
+
+Remove the version with `vfox uninstall socialmediascraper-mcp@0.1.1`, and the plugin with `vfox remove socialmediascraper-mcp`.
+
+## Reproducible validation
+
+The public workflow pins official vfox1.1.0 by SHA256 and Node22.23.5. It is designed to run actual Linux installation with npm10.9.9 and12.2.2, native hook tests, source13/dependencies8/license checks, same18 stdio assertions and native uninstall/remove. Results will be recorded only after the real jobs complete. Source code, preparation, runtime verification, registry request, merge/index publication and database ACK are separate states.
+
+[Homepage](https://socialmediascraper.org/) · [Current API documentation](https://socialmediascraper.org/docs/)
 
 
-## Verified final FreeBSD port (2026-12-03)
+## First observed validation (historical)
 
-[Actual FreeBSD 15.1-RELEASE-p6 amd64 validation](https://github.com/shisan12323/socialmediascraper-freebsd/actions/runs/47051979850), tested source `cc27450c233ca312c1d3067f9e3ed57b9792c92c`, Node22.23.5/npm-node22 package12.2.2_1: offline npm build, native stage-QA/check-plist/portlint, original18 stdio assertions, make package/install/deinstall, unprivileged repackage, pkg add/delete all passed. All13 original archive file hashes, immutable lock, and eight dependency versions/license texts were checked after both installations. The same18 assertions were repeated, not54 distinct cases. No provider/model/paid calls.
+Run47057686972/source38227b674741474b2061dfc52ff75ebf85562e07 on vfox1.1.0/Node22.23.5 passed both native hook-test files and real public plugin addition in npm10.9.9 and12.2.2 jobs, then the unchanged original GitHub metadata-archive endpoint returned HTTP429 before PostInstall. No installation/installed MCP/uninstall/registry request was verified by that run. No immediate retry, proxy change or alternative host was used. Six local Node-VM negative guards separately checked duplicate source, tampered lock/test, preservation of pre-existing lock files and npm failure stopping launchers; they are not native installation evidence.
 
-The `port/` directory now contains the seven exact native tested files, including generated distinfo and the reviewed1551-path plist. [Experimental official Ports request](https://github.com/freebsd/freebsd-ports/pull/686) is pending review; no official binary/registry availability or maintainer approval is claimed. The original six failures, VM/runner notices and logs remain public. No poudriere, alternate architecture, GUI/OAuth or paid execution was tested. The original smoke marker mentions Homebrew for historical reasons; no Homebrew ran.
-
-[SocialMediaScraper homepage](https://socialmediascraper.org/) · [Current provider documentation](https://socialmediascraper.org/docs/) · [20 scenario guides](https://github.com/aistudio12/socialmediascraper-mcp/blob/724ae6103d7f12b5212e3e60ad5399f2b64fd36e/docs/skills/index.md). MIT client installation is free; actual data requires separate provider account/key/payment and opt-in, is disabled by default, and a process budget is not an account billing cap. Catalog197 is a dated snapshot. AI-assisted source preparation, review and automated validation are disclosed, not human review/security certification.
+A documented native `vfox remove --yes` flag is used for non-interactive cleanup; matrix jobs are serialized. A later normal retry is allowed only after a backoff and original-endpoint availability check. This remains pending until actual install jobs pass.
