@@ -77,7 +77,7 @@ do-build:
 		--offline --omit=dev --ignore-scripts --no-audit --no-fund
 
 post-build:
-	${CMP} ${WRKSRC}/npm-shrinkwrap.json ${WRKSRC}/package-lock.json
+	/usr/bin/cmp ${WRKSRC}/npm-shrinkwrap.json ${WRKSRC}/package-lock.json
 
 do-install:
 	${MKDIR} ${STAGEDIR}${PREFIX}/libexec/${PORTNAME}
