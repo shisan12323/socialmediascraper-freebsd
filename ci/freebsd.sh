@@ -42,7 +42,19 @@ const Arborist=require('/usr/local/lib/node_modules/npm/node_modules/@npmcli/arb
 new Arborist({path:p,packageLock:true,offline:true,ignoreScripts:true}).loadVirtual().then(()=>console.log('FREEBSD_NATIVE_NPM_LOAD_VIRTUAL_OK')).catch(e=>{console.error('FREEBSD_NATIVE_NPM_LOAD_VIRTUAL_ERROR '+e.stack);process.exitCode=1;});
 JS
 portmake stage
-portmake makeplist > "$portdir/pkg-plist"
+portmake makeplist > "$portdir/pkg-plist.generated"
+# Native makeplist deliberately emits this non-file review sentinel. Remove
+# only that exact line, then validate every remaining payload path and run the
+# full native check-plist after a clean stage rebuild.
+sed '\|^/you/have/to/check/what/makeplist/gives/you$|d' "$portdir/pkg-plist.generated" > "$portdir/pkg-plist"
+node - "$portdir/pkg-plist" <<'JS'
+const fs=require('node:fs');
+const lines=fs.readFileSync(process.argv[2],'utf8').trim().split('\n');
+for(const l of lines){if(l.startsWith('@comment '))continue;if(l==='bin/socialmediascraper-mcp'||l.startsWith('libexec/socialmediascraper-mcp/'))continue;throw Error('Unexpected staged payload path: '+l);}
+if(!lines.includes('libexec/socialmediascraper-mcp/package-lock.json')||!lines.includes('libexec/socialmediascraper-mcp/src/cli.js'))throw Error('Incomplete inventory');
+console.log('FREEBSD_REVIEWED_NATIVE_PLIST paths='+lines.length);
+JS
+rm "$portdir/pkg-plist.generated"
 test -s "$portdir/pkg-plist"
 portmake clean
 # Every npm dependency was fetched explicitly; subsequent build uses --offline.
