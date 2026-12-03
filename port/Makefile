@@ -35,9 +35,8 @@ LICENSE_FILE_MIT=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	npm${NODEJS_SUFFIX}>=0:www/npm${NODEJS_SUFFIX}
 
-USES=		nodejs:22,build,run
+USES=		nodejs:22,build,run tar:tgz
 
-EXTRACT_SUFX=	.tgz
 NO_ARCH=	yes
 WRKSRC=		${WRKDIR}/package
 
@@ -78,7 +77,10 @@ do-build:
 		--offline --omit=dev --ignore-scripts --no-audit --no-fund
 
 post-build:
-	/usr/bin/cmp ${WRKSRC}/npm-shrinkwrap.json ${WRKSRC}/package-lock.json
+	${LOCALBASE}/bin/node -e 'const f=require("node:fs"); \
+		if(!f.readFileSync(process.argv[1]).equals( \
+		f.readFileSync(process.argv[2])))process.exit(1)' \
+		${WRKSRC}/npm-shrinkwrap.json ${WRKSRC}/package-lock.json
 
 do-install:
 	${MKDIR} ${STAGEDIR}${PREFIX}/libexec/${PORTNAME}

@@ -57,9 +57,11 @@ JS
 rm "$portdir/pkg-plist.generated"
 test -s "$portdir/pkg-plist"
 portmake clean
+export DEVELOPER=yes
 # Every npm dependency was fetched explicitly; subsequent build uses --offline.
 # This is not a claim of a kernel-level network sandbox.
 portmake stage stage-qa check-plist test package
+git -C /usr/ports add net/socialmediascraper-mcp/Makefile net/socialmediascraper-mcp/distinfo net/socialmediascraper-mcp/pkg-descr net/socialmediascraper-mcp/pkg-message net/socialmediascraper-mcp/pkg-plist net/socialmediascraper-mcp/files/socialmediascraper-mcp.in net/socialmediascraper-mcp/files/socialmediascraper-mcp-source-test.in
 (cd "$portdir" && portlint -AC)
 printf '%s\n' FREEBSD_NATIVE_STAGE_QA_PLIST_SOURCE_TEST_PACKAGE_LINT_OK
 
