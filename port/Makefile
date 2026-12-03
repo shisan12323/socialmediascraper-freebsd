@@ -62,6 +62,8 @@ NPM_ENV=	NPM_CONFIG_USERCONFIG=${WRKDIR}/npm-userconfig \
 
 post-extract:
 	${CP} ${DISTDIR}/${DIST_SUBDIR}/npm-shrinkwrap.json ${WRKSRC}/
+	# npm 12 reads package-lock.json; preserve the original locked bytes as both names.
+	${CP} ${WRKSRC}/npm-shrinkwrap.json ${WRKSRC}/package-lock.json
 
 pre-build:
 	${TOUCH} ${WRKDIR}/npm-userconfig ${WRKDIR}/npm-globalconfig
@@ -74,11 +76,14 @@ do-build:
 	cd ${WRKSRC} && ${SETENV} ${NPM_ENV} ${LOCALBASE}/bin/npm --prefix=${WRKSRC} ci \
 		--offline --omit=dev --ignore-scripts --no-audit --no-fund
 
+post-build:
+	${CMP} ${WRKSRC}/npm-shrinkwrap.json ${WRKSRC}/package-lock.json
+
 do-install:
 	${MKDIR} ${STAGEDIR}${PREFIX}/libexec/${PORTNAME}
 	cd ${WRKSRC} && ${COPYTREE_SHARE} "src catalog node_modules" \
 		${STAGEDIR}${PREFIX}/libexec/${PORTNAME}
-.for _file in LICENSE README.md PRIVACY.md PUBLICATION_STATUS.md SECURITY.md PROVENANCE.json package.json npm-shrinkwrap.json
+.for _file in LICENSE README.md PRIVACY.md PUBLICATION_STATUS.md SECURITY.md PROVENANCE.json package.json npm-shrinkwrap.json package-lock.json
 	${INSTALL_DATA} ${WRKSRC}/${_file} ${STAGEDIR}${PREFIX}/libexec/${PORTNAME}/
 .endfor
 	${INSTALL_SCRIPT} ${WRKDIR}/socialmediascraper-mcp ${STAGEDIR}${PREFIX}/bin/

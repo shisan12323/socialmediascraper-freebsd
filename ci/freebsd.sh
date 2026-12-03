@@ -36,6 +36,7 @@ node - "$source_dir" <<'JS'
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const p=process.argv[2],b=fs.readFileSync(path.join(p,'npm-shrinkwrap.json'));
 if(crypto.createHash('sha256').update(b).digest('hex')!=='3668fd9e3a8b40dd516329dcb7929032765f7bdc87f00fb51d0c372895a0997f')throw Error('source lock SHA changed');
+if(!fs.readFileSync(path.join(p,'package-lock.json')).equals(b))throw Error('compatibility alias differs from original');
 console.log('FREEBSD_SOURCE_LOCK_PRESENT version='+JSON.parse(b).lockfileVersion+' directory='+p);
 const Arborist=require('/usr/local/lib/node_modules/npm/node_modules/@npmcli/arborist');
 new Arborist({path:p,packageLock:true,offline:true,ignoreScripts:true}).loadVirtual().then(()=>console.log('FREEBSD_NATIVE_NPM_LOAD_VIRTUAL_OK')).catch(e=>{console.error('FREEBSD_NATIVE_NPM_LOAD_VIRTUAL_ERROR '+e.stack);process.exitCode=1;});
