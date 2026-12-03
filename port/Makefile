@@ -71,7 +71,7 @@ do-build:
 	${SETENV} ${NPM_ENV} ${LOCALBASE}/bin/npm cache add \
 		${DISTDIR}/${DIST_SUBDIR}/${_tarball} --offline --ignore-scripts
 .endfor
-	cd ${WRKSRC} && ${SETENV} ${NPM_ENV} ${LOCALBASE}/bin/npm ci \
+	cd ${WRKSRC} && ${SETENV} ${NPM_ENV} ${LOCALBASE}/bin/npm --prefix=${WRKSRC} ci \
 		--offline --omit=dev --ignore-scripts --no-audit --no-fund
 
 do-install:

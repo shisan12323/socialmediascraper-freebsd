@@ -29,6 +29,17 @@ test "$(sha256 -q "$distdir/socialmediascraper-mcp-0.1.1.tgz")" = 98d24faf67114d
 test "$(sha256 -q "$distdir/npm-shrinkwrap.json")" = 3668fd9e3a8b40dd516329dcb7929032765f7bdc87f00fb51d0c372895a0997f
 test "$(sha256 -q "$distdir/smoke.cjs")" = ee67d4e7e003aeb912f4c802261c9c9a1b1c4255033247529ee7df7c1798a74c
 printf '%s\n' FREEBSD_ORIGINAL_THREE_RESOURCE_HASHES_OK
+portmake extract
+source_dir=$(portmake -V WRKSRC)
+# Bounded read-only diagnostics: the ci error otherwise hides loadVirtual's cause.
+node - "$source_dir" <<'JS'
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const p=process.argv[2],b=fs.readFileSync(path.join(p,'npm-shrinkwrap.json'));
+if(crypto.createHash('sha256').update(b).digest('hex')!=='3668fd9e3a8b40dd516329dcb7929032765f7bdc87f00fb51d0c372895a0997f')throw Error('source lock SHA changed');
+console.log('FREEBSD_SOURCE_LOCK_PRESENT version='+JSON.parse(b).lockfileVersion+' directory='+p);
+const Arborist=require('/usr/local/lib/node_modules/npm/node_modules/@npmcli/arborist');
+new Arborist({path:p,packageLock:true,offline:true,ignoreScripts:true}).loadVirtual().then(()=>console.log('FREEBSD_NATIVE_NPM_LOAD_VIRTUAL_OK')).catch(e=>{console.error('FREEBSD_NATIVE_NPM_LOAD_VIRTUAL_ERROR '+e.stack);process.exitCode=1;});
+JS
 portmake stage
 portmake makeplist > "$portdir/pkg-plist"
 test -s "$portdir/pkg-plist"
